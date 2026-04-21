@@ -60,6 +60,8 @@ services:
     depends_on:
       - kafka
     entrypoint: ["java", "-jar", "/app/producer.jar"]
+    profiles:
+      - manual
     tty: true
     stdin_open: true
     networks:
@@ -72,6 +74,19 @@ services:
     depends_on:
       - kafka
     entrypoint: ["java", "-jar", "/app/consumer.jar"]
+    tty: true
+    networks:
+      - kafka-network
+
+  # Productor Web (seleccion de topico y envio por formulario)
+  web-producer:
+    build: .
+    container_name: kafka-web-producer
+    depends_on:
+      - kafka
+    entrypoint: ["java", "-jar", "/app/web-producer.jar"]
+    ports:
+      - "8081:8081"
     tty: true
     networks:
       - kafka-network

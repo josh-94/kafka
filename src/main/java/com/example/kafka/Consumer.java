@@ -13,7 +13,12 @@ import java.util.Properties;
 
 public class Consumer {
     private static final String BOOTSTRAP_SERVERS = "kafka:9092";
-    private static final String TOPIC = "demo-topic";
+    
+    // Los 3 tópicos disponibles
+    private static final String TOPICO_ALUMNOS = "TOPICO_ALUMNOS";
+    private static final String TOPICO_PROFESORES = "TOPICO_PROFESORES";
+    private static final String TOPICO_DIRECTORES = "TOPICO_DIRECTORES";
+    
     private static final String GROUP_ID = "kafka-demo-group";
 
     public static void main(String[] args) {
@@ -28,12 +33,15 @@ public class Consumer {
         // Crear el consumidor
         KafkaConsumer<String, String> consumer = new KafkaConsumer<>(properties);
 
-        // Suscribirse al topic
-        consumer.subscribe(Collections.singletonList(TOPIC));
+        // Suscribirse a los 3 ternas
+        consumer.subscribe(java.util.Arrays.asList(TOPICO_ALUMNOS, TOPICO_PROFESORES, TOPICO_DIRECTORES));
 
         System.out.println("===== KAFKA CONSUMER DEMO =====");
-        System.out.println("Escuchando mensajes desde el topic: " + TOPIC);
-        System.out.println("Presiona Ctrl+C para salir...");
+        System.out.println("Escuchando mensajes desde los tópicos:");
+        System.out.println("- " + TOPICO_ALUMNOS);
+        System.out.println("- " + TOPICO_PROFESORES);
+        System.out.println("- " + TOPICO_DIRECTORES);
+        System.out.println("Presiona Ctrl+C para salir...\n");
 
         try {
             // Bucle para escuchar mensajes continuamente

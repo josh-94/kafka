@@ -96,6 +96,26 @@
                             <finalName>consumer</finalName>
                         </configuration>
                     </execution>
+
+                    <!-- Web Producer JAR -->
+                    <execution>
+                        <id>build-web-producer</id>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>single</goal>
+                        </goals>
+                        <configuration>
+                            <archive>
+                                <manifest>
+                                    <mainClass>com.example.kafka.WebProducer</mainClass>
+                                </manifest>
+                            </archive>
+                            <descriptorRefs>
+                                <descriptorRef>jar-with-dependencies</descriptorRef>
+                            </descriptorRefs>
+                            <finalName>web-producer</finalName>
+                        </configuration>
+                    </execution>
                 </executions>
             </plugin>
         </plugins>

@@ -11,7 +11,7 @@ COPY src ./src
 RUN mvn clean package
 
 # Imagen final
-FROM openjdk:11-jre-slim
+FROM eclipse-temurin:11-jre-jammy
 
 # Directorio de trabajo
 WORKDIR /app
@@ -19,6 +19,7 @@ WORKDIR /app
 # Copiar los JARs construidos desde la etapa anterior
 COPY --from=build /app/target/producer-jar-with-dependencies.jar /app/producer.jar
 COPY --from=build /app/target/consumer-jar-with-dependencies.jar /app/consumer.jar
+COPY --from=build /app/target/web-producer-jar-with-dependencies.jar /app/web-producer.jar
 
 # Volumen para scripts o configuraciones
 VOLUME /app/config
